@@ -25,14 +25,37 @@
     <section id="figure-1" class="figure">
       <p class="eyebrow">Figure 1</p>
       <h2>Electricity access around the world in 2000</h2>
-      <div id="fig1-chart" class="placeholder">In progress</div>
+      <p class="lede">
+        Share of each country's population with access to electricity. Darker means more access.
+        Hover over a country for exact values, or click it to add it to the line chart in Figure 5.
+      </p>
+      <ul id="fig1-legend" class="map-legend" aria-label="Color key"></ul>
+      <figure class="chart-card">
+        <div id="fig1-chart" class="placeholder">Loading map…</div>
+        <figcaption>
+          Source: World Bank (EG.ELC.ACCS.ZS). Country outlines: Natural Earth.
+          Hatched countries have no data for 2000.
+        </figcaption>
+      </figure>
     </section>
 
     <section id="figure-2" class="figure">
       <p class="eyebrow">Figure 2</p>
       <h2>Electricity access around the world in 2019</h2>
-      <div id="fig2-chart" class="placeholder">In progress</div>
+      <p class="lede">
+        Same color scale as Figure 1, so you can compare the two maps directly.
+      </p>
+      <ul id="fig2-legend" class="map-legend" aria-label="Color key"></ul>
+      <figure class="chart-card">
+        <div id="fig2-chart" class="placeholder">Loading map…</div>
+        <figcaption>
+          Source: World Bank (EG.ELC.ACCS.ZS). Country outlines: Natural Earth.
+          Hatched countries have no data for 2019.
+        </figcaption>
+      </figure>
     </section>
+
+    <div id="map-tooltip" class="tooltip" hidden></div>
 
     <section id="figure-3" class="figure">
       <p class="eyebrow">Figure 3</p>
@@ -129,6 +152,7 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="js/maps.js"></script>
   <script src="js/figure5.js"></script>
 </body>
 </html>
