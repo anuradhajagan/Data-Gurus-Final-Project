@@ -16,11 +16,13 @@ Source: World Bank indicator *Access to electricity (% of population)* (EG.ELC.A
 | `data/raw/country-metadata.csv` | Country metadata; aggregates have a blank `Region` |
 | `data/electricity_access.csv` | **Cleaned:** countries only, 2000–2019, columns `country, code, region, income_group, year, access` |
 | `data/electricity_access_world.csv` | World average, 2000–2019 |
+| `data/world_countries.geojson` | Country outlines for the maps (Natural Earth 1:110m, public domain), keyed by ISO3 code |
 
 To regenerate the cleaned files (standard library only):
 
 ```sh
 python3 scripts/prepare_data.py
+python3 scripts/prepare_map.py   # map outlines; downloads from Natural Earth
 ```
 
 Cleaning steps:
@@ -39,6 +41,7 @@ All figures live on one page, `index.html`, with one `<section>` per figure.
 index.html            the page: header + a section for each figure
 css/style.css         shared styles and color tokens (light + dark)
 js/figureN.js         one script per figure
+js/maps.js            figures 1 and 2 (both world maps share one script)
 data/                 cleaned CSVs (see above)
 scripts/              data-prep scripts
 ```
@@ -52,8 +55,8 @@ To add a figure:
 
 | # | Figure | Status |
 |---|---|---|
-| 1 | World map, 2000 | in progress |
-| 2 | World map, 2019 | in progress |
+| 1 | World map, 2000 | done: `js/maps.js` |
+| 2 | World map, 2019 | done: `js/maps.js` |
 | 3 | Lowest access in 2019 (bar) | in progress |
 | 4 | Largest improvements 2000–2019 (bar) | in progress |
 | 5 | Access over time in selected countries (line) | done: `js/figure5.js` |
