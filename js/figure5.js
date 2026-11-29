@@ -237,6 +237,15 @@
 
   d3.select("#fig5-reset").on("click", reset);
 
+  // Clicking a country on the maps (js/maps.js) adds it here.
+  document.addEventListener("country-selected", (event) => {
+    if (!dataByCountry.size) return; // data not loaded yet
+    const name = event.detail.name;
+    const error = addCountry(name);
+    d3.select("#fig5-status").text(error || `Added ${name} from the map.`);
+    update();
+  });
+
   // Hover: vertical line at the nearest year, a dot on each line, and every value in the tooltip.
   g.append("rect")
     .attr("width", w)

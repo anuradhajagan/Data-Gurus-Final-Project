@@ -218,6 +218,74 @@ figcaption { margin-top: 8px; color: var(--text-muted); font-size: 12px; }
   pointer-events: none;
 }
 
+/* World maps (figures 1 and 2) */
+
+/* Sequential blue ramp, 5 classes: low access is lightest. Each step was checked with
+   a palette validator (one hue, evenly spaced lightness, visible against the surface). */
+:root {
+  --seq-1: #86b6ef;
+  --seq-2: #5598e7;
+  --seq-3: #2a78d6;
+  --seq-4: #1c5cab;
+  --seq-5: #104281;
+  --no-data-bg: #f0efec;
+  --no-data-line: #c9c8c1;
+}
+/* Dark mode: the ramp runs the other way, so low access is darkest and recedes toward the dark surface. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --seq-1: #184f95;
+    --seq-2: #256abf;
+    --seq-3: #3987e5;
+    --seq-4: #86b6ef;
+    --seq-5: #cde2fb;
+    --no-data-bg: #2a2a28;
+    --no-data-line: #4a4a46;
+  }
+}
+:root[data-theme="dark"] {
+  --seq-1: #184f95;
+  --seq-2: #256abf;
+  --seq-3: #3987e5;
+  --seq-4: #86b6ef;
+  --seq-5: #cde2fb;
+  --no-data-bg: #2a2a28;
+  --no-data-line: #4a4a46;
+}
+
+.chart-card .placeholder { border: 0; }
+.map { display: block; width: 100%; height: auto; }
+.map .sphere { fill: none; stroke: var(--border); }
+.map .country {
+  stroke: var(--surface-1);
+  stroke-width: 0.5;
+  cursor: pointer;
+}
+.map .country.active { stroke: var(--text-primary); stroke-width: 1.5; }
+.map .no-data-bg { fill: var(--no-data-bg); }
+.map .no-data-line { stroke: var(--no-data-line); stroke-width: 1.5; }
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.map-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.map-legend .swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+}
+.map-legend .swatch.no-data {
+  background: repeating-linear-gradient(45deg, var(--no-data-bg) 0 2px, var(--no-data-line) 2px 3.5px);
+}
+
 .notes { margin-top: 24px; }
 .notes p { margin: 0; color: var(--text-secondary); }
 
