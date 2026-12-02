@@ -107,7 +107,7 @@
       const change = start != null && end != null
         ? `\nChange: ${d3.format("+.1f")(end - start)} points`
         : "";
-      const hint = countries.has(f.id) ? "\nClick to add to Figure 5" : "";
+      const hint = countries.has(f.id) ? "\nClick to add to the line chart" : "";
 
       tooltip
         .property("hidden", false)

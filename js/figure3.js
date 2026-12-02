@@ -142,7 +142,7 @@
     const startText = start == null ? "no data" : start.toFixed(1) + "%";
     tooltip
       .property("hidden", false)
-      .text(`${d.country}\n${d.region}\n${year}: ${d.access.toFixed(1)}%\n2000: ${startText}\nClick to add to Figure 5`);
+      .text(`${d.country}\n${d.region}\n${year}: ${d.access.toFixed(1)}%\n2000: ${startText}\nClick to add to the line chart`);
 
     const box = tooltip.node().getBoundingClientRect();
     const left = event.clientX + 12 + box.width > window.innerWidth

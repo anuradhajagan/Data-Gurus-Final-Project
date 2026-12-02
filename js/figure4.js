@@ -158,7 +158,7 @@
       .property("hidden", false)
       .text(
         `${d.country}\n${d.region}\n2000: ${d.start.toFixed(1)}%\n2019: ${d.end.toFixed(1)}%\n` +
-        `Change: ${d3.format("+.1f")(d.change)} points\nClick to add to Figure 5`
+        `Change: ${d3.format("+.1f")(d.change)} points\nClick to add to the line chart`
       );
 
     const box = tooltip.node().getBoundingClientRect();

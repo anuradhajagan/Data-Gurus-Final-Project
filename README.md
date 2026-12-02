@@ -57,9 +57,9 @@ To add a figure:
 |---|---|---|
 | 1 | World map, 2000 | done: `js/maps.js` |
 | 2 | World map, 2019 | done: `js/maps.js` |
-| 3 | Lowest access in 2019 (bar) | done: `js/figure3.js` |
-| 4 | Largest improvements 2000–2019 (bar) | done: `js/figure4.js` |
-| 5 | Access over time in selected countries (line) | done: `js/figure5.js` |
+| 3 | Largest improvements 2000–2019 (bar) | done: `js/figure4.js` |
+| 4 | Access over time in selected countries (line) | done: `js/figure5.js` |
+| 5 | Lowest access in 2019 (bar) | done: `js/figure3.js` |
 
 ## Running locally
 
