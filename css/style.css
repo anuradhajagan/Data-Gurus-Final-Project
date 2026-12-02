@@ -300,3 +300,30 @@ th { color: var(--text-muted); font-weight: 600; }
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
 }
+
+/* Bar charts (figures 3 and 4) */
+#fig3-chart svg, #fig4-chart svg { display: block; width: 100%; height: auto; }
+.bar { fill: var(--series-1); }
+.bar.focus { fill: var(--series-2); }
+.bar-row, .column { cursor: pointer; }
+.column .hit { fill: transparent; }
+.bar-name { fill: var(--text-primary); font-size: 13px; }
+.bar-value { fill: var(--text-primary); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.reference-line { stroke: var(--reference); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.annotation { fill: var(--text-muted); font-size: 12px; }
+
+.swatch-key { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; color: var(--text-secondary); font-size: 13px; }
+.swatch-key i { width: 14px; height: 14px; border-radius: 3px; background: var(--series-1); }
+.swatch-key i.focus { background: var(--series-2); }
+
+input[type="range"] { width: 260px; max-width: 100%; accent-color: var(--accent); }
+.year-readout { min-width: 3ch; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.callout {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--series-2);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font-size: 15px;
+}
